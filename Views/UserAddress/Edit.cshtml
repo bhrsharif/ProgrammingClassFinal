@@ -1,0 +1,124 @@
+﻿@model ProgrammingClassFinal.Models.ViewModels.UserAddressEditViewModel
+@{
+    ViewData["Title"] = "ویرایش آدرس";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="bg-light w3-round-medium p-2 mt-3">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="bg-white w3-round-medium text-center p-2">
+                    ویرایش آدرس
+                </div>
+            </div>
+        </div>
+        <div class="row mt-3">
+            <div class="col-md-8 offset-md-2">
+                <div class="bg-white w3-round-medium p-3">
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger">
+                            <ul>
+                                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                                {
+                                    <li>@error.ErrorMessage</li>
+                                }
+                            </ul>
+                        </div>
+                    }
+                    <form asp-action="Edit" asp-controller="UserAddress" method="post">
+                        <input type="hidden" asp-for="Id" />
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="form-group mb-3">
+                            <label asp-for="Name"></label>
+                            <input asp-for="Name" class="form-control" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label asp-for="Family"></label>
+                            <input asp-for="Family" class="form-control" />
+                            <span asp-validation-for="Family" class="text-danger"></span>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label asp-for="PhoneNumber"></label>
+                            <input asp-for="PhoneNumber" class="form-control" placeholder="مثال: 09123456789" />
+                            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label asp-for="Email"></label>
+                            <input asp-for="Email" class="form-control" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="ProvinceId"></label>
+                            <select id="ProvinceSelect" asp-for="ProvinceId" asp-items="ViewBag.Provinces" class="form-control">
+                                <option value="">لطفا استان را انتخاب نمایید</option>
+                            </select>
+                            <span asp-validation-for="ProvinceId" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="CityId"></label>
+                            <select asp-for="CityId" id="CitySelect" asp-items="ViewBag.Cities" class="form-control">
+                                <option value="">لطفا شهر را انتخاب نمایید</option>
+                            </select>
+                            <span asp-validation-for="CityId" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="PostalCode"></label>
+                            <input asp-for="PostalCode" class="form-control" placeholder="مثال: 1234567890" />
+                            <span asp-validation-for="PostalCode" class="text-danger"></span>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label asp-for="Address"></label>
+                            <textarea asp-for="Address" class="form-control" rows="3"></textarea>
+                            <span asp-validation-for="Address" class="text-danger"></span>
+                        </div>
+                        <div class="form-group text-center mt-3">
+                            <input type="submit" value="ثبت تغییرات" class="btn btn-primary btn-block" />
+                            <a asp-action="Index" asp-controller="UserAddress" class="btn btn-secondary mt-2 btn-block">انصراف</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        $('#ProvinceSelect').on('change', function () {
+            var provinceId = $(this).val();
+            var citySelect = $('#CitySelect');
+            citySelect.empty();
+            citySelect.append('<option value="">در حال بارگذاری...</option>');
+
+            if (!provinceId) {
+                citySelect.empty();
+                citySelect.append('<option value="">ابتدا استان را انتخاب کنید</option>');
+                return;
+            }
+
+            $.ajax({
+                url: '/UserAddress/GetCitiesByProvince',
+                type: 'GET',
+                data: { provinceId: provinceId },
+                success: function (cities) {
+                    citySelect.empty();
+                    citySelect.append('<option value="">لطفا شهر را انتخاب نمایید</option>');
+                    $.each(cities, function (i, city) {
+                        citySelect.append('<option value="' + city.id + '">' + city.name + '</option>');
+                    });
+                },
+                error: function () {
+                    citySelect.empty();
+                    citySelect.append('<option value="">خطا در دریافت اطلاعات</option>');
+                }
+            });
+        });
+    </script>
+}

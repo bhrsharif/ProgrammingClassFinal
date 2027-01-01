@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /Account/
+Disallow: /Order/
+Disallow: /UserAdress/
+Sitemap: https://www.DOMAINNAME.ir/sitemap.xml

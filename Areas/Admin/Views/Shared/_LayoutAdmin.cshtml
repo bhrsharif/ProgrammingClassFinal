@@ -1,0 +1,148 @@
+﻿<!DOCTYPE html>
+<html dir="ltr" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ProgrammingClassFirst</title>
+    
+    <link href="~/css/site.css" rel="stylesheet" asp-append-version="true" />
+    <link href="~/css/w3.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="~/ProgrammingClassFinal.styles.css" asp-append-version="true" />
+    <link href="~/slickslider/slick/slick.css" rel="stylesheet" />
+    <link href="~/slickslider/slick/slick-theme.css" rel="stylesheet" />
+    <script src="~/ckeditor4-master/ckeditor.js"></script>
+</head>
+<body>   
+    @inject UserManager<ApplicationUser> Usermanager
+    @inject IContactUsService contactUs
+    @inject PgrogrammingClass.Data.DataContext.ApplicationDbContext DbContext
+    @{
+        var name = Usermanager.GetUserAsync(User).Result.Name;
+    }
+    <div id="sidebarBackdrop" onclick="w3_close()"></div>
+
+    <div id="mySidebar">
+        <div style="position:absolute; right:15px; top:15px; cursor:pointer;" onclick="w3_close()">
+            <i class="fa fa-close sidebar-text w3-xlarge"></i>
+        </div>
+        <div class="sidebar-text p-2 w3-hover-light-grey">
+            <i class="fa fa-dashboard fontsize-30"></i> <a asp-action="index" asp-controller="Admin" class="sidebar-text ml-2">Dashboard</a>
+        </div>
+        <div class="sidebar-text p-2 w3-hover-light-grey">
+            <i class="fa fa-chain fontsize-30"></i> <a asp-action="index" asp-controller="Home" class="sidebar-text ml-2" asp-area="">Home Page</a>
+        </div>
+        <div class="sidebar-text p-2 w3-hover-light-grey">
+            <i class="fa fa-users fontsize-30"></i> <a asp-action="index" asp-controller="Users" class="sidebar-text ml-2">User Management</a>
+        </div>
+        <div class="sidebar-text p-2 w3-hover-light-grey">
+            <i class="fa fa-check-square-o fontsize-30"></i> <a asp-action="Index" asp-controller="Product" asp-area="Admin" class="sidebar-text ml-2">Products</a>
+        </div>
+        <div class="sidebar-text p-2 w3-hover-light-grey">
+            <i class="fa fa-check-square-o fontsize-30"></i> <a asp-action="Index" asp-controller="Order" asp-area="Admin" class="sidebar-text ml-2">Orders</a>
+        </div>
+        <div class="sidebar-text p-2 w3-hover-light-grey">
+            <i class="fa fa-info-circle fontsize-30"></i>
+            <a asp-area="Admin" asp-controller="Category" asp-action="Index" class="sidebar-text ml-2">Categories</a>
+        </div>
+        <div class="sidebar-text p-2 w3-hover-light-grey">
+            <i class="fa fa-info-circle fontsize-30"></i>
+            <a asp-area="Admin" asp-controller="SkinType" asp-action="Index" class="sidebar-text ml-2">SkinType</a>
+        </div>
+        <div class="sidebar-text p-2 w3-hover-light-grey">
+            <i class="fa fa-info-circle fontsize-30"></i>
+            <a asp-area="Admin" asp-controller="Admin" asp-action="Shipping" class="sidebar-text ml-2">Shipping Settings</a>
+        </div>
+        <div class="sidebar-text p-2 w3-hover-light-grey">
+            <i class="fa fa-info-circle fontsize-30"></i>
+            <a asp-area="Admin" asp-controller="OffCopon" asp-action="Index" class="sidebar-text ml-2">Discount Code</a>
+        </div>
+        <div class="sidebar-text p-2 w3-hover-light-grey">
+            <i class="fa fa-info-circle fontsize-30"></i>
+            <a asp-area="Admin" asp-controller="Admin" asp-action="AboutUs" class="sidebar-text ml-2">About Us</a>
+        </div>
+        <div class="sidebar-text p-2 w3-hover-light-grey">
+            <i class="fa fa-phone-square fontsize-30"></i>
+            <a asp-action="Index" asp-area="Admin" asp-controller="ContactUsForm" class="sidebar-text ml-2">
+                <span class="d-inline-block">Contact Us</span>
+                <span class="d-inline-block">
+                    <h6>
+                        <span class="badge badge-danger theme">
+                            @contactUs.Find(a => !a.IsRead).Count()
+                        </span>
+                    </h6>
+                </span>
+            </a>
+        </div>
+        <div class="sidebar-text p-2 w3-hover-light-grey">
+            <i class="fa fa-comments fontsize-30"></i>
+            <a asp-action="Index" asp-area="Admin" asp-controller="ProductComment" class="sidebar-text ml-2">
+                <span class="d-inline-block">Product Comments</span>
+                <span class="d-inline-block">
+                    <h6>
+                        <span class="badge badge-danger theme">
+                            @DbContext.TblProductComment.Count(a => !a.IsApproved)
+                        </span>
+                    </h6>
+                </span>
+            </a>
+        </div>
+        <div class="sidebar-text p-2 w3-hover-light-grey">
+            <i class="fa fa-image fontsize-30"></i> <a asp-area="Admin" asp-action="Index" asp-controller="Banner" class="sidebar-text ml-2">Site Banner</a>
+        </div>
+        <div class="sidebar-text p-2 w3-hover-light-grey">
+            <i class="fa fa-dedent fontsize-30"></i> <a asp-action="Index" asp-area="Admin" asp-controller="City" class="sidebar-text ml-2">Cities</a>
+        </div>
+        <div class="sidebar-text p-2 w3-hover-light-grey">
+            <i class="fa fa-empire fontsize-30"></i> <a asp-action="Index" asp-controller="Province" asp-area="Admin" class="sidebar-text ml-2">Provinces</a>
+        </div>
+        <div class="sidebar-text p-2 w3-hover-light-grey ">
+            <i class="fa fa-share-alt fontsize-30"></i> <a asp-action="Index" asp-controller="SocialMedia" asp-area="Admin" class="sidebar-text ml-2">Social Media</a>
+        </div>
+    </div>
+
+    <div class="container-fluid">
+        <div class="row bg-theme mt-2 align-items-center">
+            <div class="col-8 col-md-9">
+                <div class="d-inline-block p-1" style="cursor:pointer" onclick="w3_open()">
+                    <i class="fa fa-align-justify m-1 w3-xlarge text-white"></i>
+                </div>
+                <div class="d-lg-inline-block d-md-inline-block w3-large text-white d-none ">
+                    @name عزیز خوش آمدید
+                </div>
+            </div>
+            <div class="col-4 col-md-3 top-bar-actions">
+                <a class="btn btn-danger btn-sm m-2 text-white" asp-action="LogOut" asp-controller="Account" asp-area="">Log Out</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <main role="main">
+           <partial name="_ErrorPartial" /> 
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/slickslider/slick/slick.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <script>
+        function w3_open() {
+            document.getElementById("mySidebar").classList.add("open");
+            document.getElementById("sidebarBackdrop").classList.add("show");
+        }
+
+        function w3_close() {
+            document.getElementById("mySidebar").classList.remove("open");
+            document.getElementById("sidebarBackdrop").classList.remove("show");
+        }
+    </script>
+</body>
+</html>

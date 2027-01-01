@@ -1,0 +1,192 @@
+﻿@model IEnumerable<PgrogrammingClass.Core.Domain.Tblproduct>
+@{
+    ViewData["Title"] = "Home Page";
+    Layout = "_Layout";
+}
+@inject IGetData getdata
+@{
+    var wishlistIds = ViewBag.WishlistIds as HashSet<int> ?? new HashSet<int>();
+}
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <section class="lazy slider" data-sizes="50vw">
+                @foreach (var item in getdata.GetBanner())
+                {
+                    <div>
+                        <img src="@item.Picture" title="@item.Title" alt="@item.Alt" />
+                    </div>
+                }
+            </section>
+        </div>
+    </div>
+
+</div>
+<div class="container mt-3 mb-2">
+    <div class="d-flex flex-nowrap overflow-auto pb-2">
+        @foreach (var item in getdata.GetCategoryParrent())
+        {
+            <div class="text-center mx-2" style="min-width:80px;">
+                <a asp-action="Category" asp-controller="Home" asp-route-id="@item.Id" class="text-decoration-none">
+                    <div class="bg-soft rounded-circle d-flex align-items-center justify-content-center mx-auto" style="width:60px; height:60px; overflow:hidden;">
+                        @if (!string.IsNullOrEmpty(item.Picture))
+                        {
+                            <img src="~/images/categories/@item.Picture" alt="@item.Name" style="width:100%; height:100%; object-fit:cover;" />
+                        }
+                        else
+                        {
+                            <i class="@(string.IsNullOrEmpty(item.IconClass) ? "fa fa-tags" : item.IconClass) theme fontsize-20"></i>
+                        }
+                    </div>
+                    <div class="mt-1 theme" style="font-size:12px;">@item.Name</div>
+                </a>
+            </div>
+        }
+    </div>
+</div>
+<div class=" bg-light p-2 m-2 rounded theme">
+    @ViewBag.indexSentens
+</div>
+<div class="container mt-3 mb-3">
+    <div class="row text-center">
+        <div class="col-4">
+            <i class="fa fa-truck theme fontsize-30"></i>
+            <div class="mt-2" style="font-size:13px;">ارسال سریع</div>
+        </div>
+        <div class="col-4">
+            <i class="fa fa-refresh theme fontsize-30"></i>
+            <div class="mt-2" style="font-size:13px;">۷ روز ضمانت بازگشت</div>
+        </div>
+        <div class="col-4">
+            <i class="fa fa-certificate theme fontsize-30"></i>
+            <div class="mt-2" style="font-size:13px;">اصالت کالا</div>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-4 mb-4">
+    <div class="bg-soft rounded p-4 text-center">
+        <h4 class="theme mb-2">تخفیف ویژه امروز</h4>
+        <p class="theme mb-3">تا ۴۰٪ روی محصولات منتخب</p>
+        <a href="/Home/Product" class="btn bg-theme text-white px-4">مشاهده تخفیف‌ها</a>
+    </div>
+</div>
+<div class="text-center mt-3">
+    <strong class="theme">
+        New products
+    </strong>
+</div>
+<div class="theme-line"></div>
+<section id="newProduct">
+
+    @foreach (var item in Model.Take(10))
+    {
+        <div class="bg-light p-2 m-2 rounded theme shadow ">
+            <a asp-action="ProductDetails" asp-route-id="@item.Id" asp-route-title="@item.Title">
+                <img src="@item.ProductImages.FirstOrDefault().Thumbnaile" title="@item.Title" alt="@item.Title" class="img-fluid img-thumbnail m-1" />
+                <div class="mt-2">
+                    <strong class="product-title">
+                        @item.Title
+                    </strong>
+                </div>
+                <div class="mt-2 text-muted Short-Description ">
+                    @item.ShortDescription
+                </div>
+            </a>
+            <div>
+                <button class=" btn btn-primary add-to-cart-btn btn-block mt-3 " onclick="addToCart(@item.Id)">افزودن به سبد خرید</button>
+                <button class="btn wishlist-toggle-btn @(wishlistIds.Contains(item.Id) ? "active" : "")"
+                        data-product-id="@item.Id" title="افزودن به علاقه‌مندی‌ها">
+                    <i class="fa @(wishlistIds.Contains(item.Id) ? "fa-heart" : "fa-heart-o")"></i>
+                </button>
+            </div>
+
+        </div>
+    }
+
+
+</section>
+<div class="text-center mt-3">
+    <strong class="theme">
+        Soldout products
+    </strong>
+</div>
+<div class="theme-line"></div>
+<section id="soldoutProduct">
+
+    @foreach (var item in getdata.GetMostSold())
+    {
+        <div class="bg-light p-2 m-2 rounded theme shadow ">
+            <a asp-action="ProductDetails" asp-route-id="@item.Id" asp-route-title="@item.Title">
+                <img src="@item.ProductImages.FirstOrDefault().Thumbnaile" title="@item.Title" alt="@item.Title" class="img-fluid img-thumbnail m-1" />
+                <div class="mt-2">
+                    <strong class="product-title">
+                        @item.Title
+                    </strong>
+                </div>
+                <div class="mt-2 text-muted Short-Description ">
+                    @item.ShortDescription
+                </div>
+            </a>
+            <div>
+                <button class=" btn btn-primary add-to-cart-btn btn-block mt-3 " onclick="addToCart(@item.Id)">افزودن به سبد خرید</button>
+                <button class="btn wishlist-toggle-btn @(wishlistIds.Contains(item.Id) ? "active" : "")"
+                        data-product-id="@item.Id" title="افزودن به علاقه‌مندی‌ها">
+                    <i class="fa @(wishlistIds.Contains(item.Id) ? "fa-heart" : "fa-heart-o")"></i>
+                </button>
+            </div>
+        </div>
+    }
+</section>
+<div class="container mt-3 mb-2">
+    <div class="text-center mt-3">
+        <strong class="theme">بر اساس نوع پوست شما</strong>
+    </div>
+    <div class="theme-line"></div>
+    <div class="d-flex flex-nowrap overflow-auto pb-2">
+        @foreach (var item in getdata.GetSkinTypes())
+        {
+            <div class="text-center mx-2" style="min-width:80px;">
+                <a asp-action="ProductsBySkinType" asp-controller="Home" asp-route-id="@item.Id" class="text-decoration-none">
+                    <div class="bg-soft rounded-circle d-flex align-items-center justify-content-center mx-auto" style="width:60px; height:60px;">
+                        <i class="@(string.IsNullOrEmpty(item.IconClass) ? "fa fa-leaf" : item.IconClass) theme fontsize-20"></i>
+                    </div>
+                    <div class="mt-1 theme" style="font-size:12px;">@item.Title</div>
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- بخش جدید نظرات مشتریان -->
+<div class="text-center mt-3">
+    <strong class="theme">نظرات مشتریان</strong>
+</div>
+<div class="theme-line"></div>
+<div class="container mt-3">
+    <div class="row">
+        @foreach (var item in getdata.GetFeaturedComments())
+        {
+            <div class="col-md-4 mb-3">
+                <div class="bg-soft rounded p-3 h-100 review-card">
+                    <div class="mb-2">
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            <i class="fa @(i <= item.Rating ? "fa-star" : "fa-star-o") theme"></i>
+                        }
+                    </div>
+                    <p class="mb-2" style="font-size:13px;">@item.Comment</p>
+                    <small class="theme d-block">— @item.NameAndFamily برای @item.Tblproduct?.Title</small>
+
+                    <a asp-controller="Home" asp-action="ProductDetails"
+                       asp-route-id="@item.ProductId"
+                       asp-route-title="@item.Tblproduct?.Title"
+                       class="btn btn-sm bg-theme text-white review-product-btn mt-2">
+                        محصول مرتبط
+                    </a>
+                </div>
+            </div>
+        }
+
+    </div>
+</div> 

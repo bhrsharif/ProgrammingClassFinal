@@ -1,0 +1,123 @@
+﻿@model IEnumerable<PgrogrammingClass.Core.Domain.TblProductComment>
+
+@{
+    ViewData["Title"] = "مدیریت نظرات محصولات";
+    bool? isApproved = ViewBag.IsApproved;
+    int pageIndex = ViewBag.PageIndex;
+    int pageCount = ViewBag.PageCount;
+    int totalCount = ViewBag.TotalCount;
+    int pendingCount = ViewBag.PendingCount;
+}
+
+<h2>مدیریت نظرات محصولات</h2>
+
+<div class="mb-3">
+    <span class="badge bg-warning text-dark">در انتظار تایید: @pendingCount</span>
+    <span class="badge bg-secondary">کل نظرات: @totalCount</span>
+</div>
+
+<div class="mb-3">
+    <a asp-action="Index" asp-route-IsApproved="null"
+       class="btn btn-sm @(isApproved == null ? "btn-primary" : "btn-outline-primary")">همه</a>
+    <a asp-action="Index" asp-route-IsApproved="false"
+       class="btn btn-sm @(isApproved == false ? "btn-primary" : "btn-outline-primary")">در انتظار تایید</a>
+    <a asp-action="Index" asp-route-IsApproved="true"
+       class="btn btn-sm @(isApproved == true ? "btn-primary" : "btn-outline-primary")">تایید شده</a>
+</div>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>محصول</th>
+            <th>نام</th>
+            <th>موبایل</th>
+            <th>امتیاز</th>
+            <th>متن نظر</th>
+            <th>تاریخ ثبت</th>
+            <th>وضعیت</th>
+            <th>نمایش در صفحه اصلی</th>
+            <th>عملیات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr class="@(!item.IsRead ? "table-warning" : "")">
+                <td>@(item.Tblproduct?.Title ?? "-")</td>
+                <td>@item.NameAndFamily</td>
+                <td>@item.PhoneNumber</td>
+                <td>@item.Rating / 5</td>
+                <td style="max-width:300px; white-space:normal;">
+                    @(item.Comment.Length > 80 ? item.Comment.Substring(0, 80) + "..." : item.Comment)
+                </td>
+                <td>@item.CreateDate.ToString("yyyy/MM/dd HH:mm")</td>
+                <td>
+                    @if (item.IsApproved)
+                    {
+                        <div class="custom-control custom-switch">
+                            <input type="checkbox" class="custom-control-input toggle-home"
+                                   id="home-@item.Id" data-id="@item.Id" @(item.ShowOnHome ? "checked" : "") />
+                            <label class="custom-control-label" for="home-@item.Id"></label>
+                        </div>
+                    }
+                    else
+                    {
+                        <span class="text-muted">-</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">جزئیات</a>
+
+                    @if (!item.IsApproved)
+                    {
+                        <form asp-action="Approve" asp-route-id="@item.Id" method="post" style="display:inline">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-success">تایید</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <form asp-action="Reject" asp-route-id="@item.Id" method="post" style="display:inline">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-warning">لغو تایید</button>
+                        </form>
+                    }
+
+                    <form asp-action="Delete" asp-route-id="@item.Id" method="post" style="display:inline"
+                          onsubmit="return confirm('از حذف این نظر مطمئن هستید؟');">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-sm btn-danger">حذف</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (pageCount > 1)
+{
+    <nav>
+        <ul class="pagination">
+            @for (int i = 1; i <= pageCount; i++)
+            {
+                <li class="page-item @(i == pageIndex ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-PageIndex="@i" asp-route-IsApproved="@isApproved">@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}
+@section Scripts {
+    <script>
+        $(document).on('change', '.toggle-home', function () {
+            var cb = $(this);
+            $.post('/Admin/ProductComment/ToggleShowOnHome', {
+                id: cb.data('id'),
+                __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').first().val()
+            }).fail(function (xhr) {
+                cb.prop('checked', !cb.prop('checked'));
+                alert(xhr.responseText || 'خطا در ذخیره');
+            });
+        });
+    </script>
+}

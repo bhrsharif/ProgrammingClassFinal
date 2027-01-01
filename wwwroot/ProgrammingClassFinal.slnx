@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../ProgrammingClassCore/ProgrammingClass.Core.csproj" />
+  <Project Path="../ProgrammingClassData/ProgrammingClass.Data.csproj" />
+  <Project Path="../ProgrammingClassServices/ProgrammingClass.Services.csproj" />
+  <Project Path="ProgrammingClassFinal.csproj" />
+</Solution>

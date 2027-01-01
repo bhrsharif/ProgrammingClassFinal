@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>aspnet-ProgrammingClassFinal-16183ca8-6ba7-4cc8-ad9d-ad16ae60a759</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="wwwroot\ckeditor4-master\.github\workflows-config.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="DNTCaptcha.Core" Version="5.3.4" />
+    <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="10.0.11" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.11" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="10.0.11" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.11" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.11">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration" Version="10.0.2" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="10.0.2" />
+    <PackageReference Include="NuGet.Packaging" Version="7.9.0" />
+    <PackageReference Include="NuGet.Protocol" Version="7.9.0" />
+    <PackageReference Include="System.Drawing.Common" Version="10.0.11" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ProgrammingClassCore\ProgrammingClass.Core.csproj" />
+    <ProjectReference Include="..\ProgrammingClassData\ProgrammingClass.Data.csproj" />
+    <ProjectReference Include="..\ProgrammingClassServices\ProgrammingClass.Services.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Areas\Admin\Data\" />
+    <Folder Include="Areas\Admin\Models\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="wwwroot\ckeditor4-master\.circleci\config.yml" />
+    <None Include="wwwroot\ckeditor4-master\.github\CONTRIBUTING.md" />
+    <None Include="wwwroot\ckeditor4-master\.github\ISSUE_TEMPLATE\config.yml" />
+    <None Include="wwwroot\ckeditor4-master\.github\PULL_REQUEST_TEMPLATE.md" />
+    <None Include="wwwroot\ckeditor4-master\.github\SUPPORT.md" />
+    <None Include="wwwroot\ckeditor4-master\.github\workflows\setup-workflows.yml" />
+    <None Include="wwwroot\ckeditor4-master\.github\workflows\stalebot.yml" />
+    <None Include="wwwroot\ckeditor4-master\.github\workflows\update-deps.yml" />
+    <None Include="wwwroot\ckeditor4-master\.npm\README.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="System.ServiceModel.Duplex" Version="4.10.*" />
+    <PackageReference Include="System.ServiceModel.Http" Version="10.0.652802" />
+    <PackageReference Include="System.ServiceModel.NetTcp" Version="4.10.*" />
+    <PackageReference Include="System.ServiceModel.Security" Version="4.10.*" />
+    <PackageReference Include="System.ServiceModel.Federation" Version="4.10.*" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,13 @@
+﻿ @{
+    ViewData["Title"] = "ContactUs";
+}
+@model PgrogrammingClass.Core.Domain.TblAboutUs
+@{
+    ViewData["Title"] = "ContactUs";
+}
+
+<h1>AboutUs</h1>
+<br />
+<div class="bg-theme m-5 p-3 text-align-justify">
+    @Html.Raw(Model.ContactUs)
+</div>

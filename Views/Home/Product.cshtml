@@ -1,0 +1,83 @@
+﻿@model IEnumerable<PgrogrammingClass.Core.Domain.Tblproduct>
+@{
+    ViewData["Title"] = "Product";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var wishlistIds = ViewBag.WishlistIds as HashSet<int> ?? new HashSet<int>();
+}
+
+@if (ViewBag.SearchTitle != null)
+{
+    <h5 class="mb-3">نتایج جستجو برای: "@ViewBag.SearchTitle" (@ViewBag.TotalCount مورد)</h5>
+}
+
+<div class="row">
+    @if (!Model.Any())
+    {
+        <div class="col-md-12 text-center py-5">
+            <p>محصولی یافت نشد</p>
+        </div>
+    }
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4">
+            <div class="bg-light p-2 m-2 rounded theme shadow">
+                <a asp-action="ProductDetails" asp-route-id="@item.Id" asp-route-title="@item.Title">
+                    <img src="@item.ProductImages.FirstOrDefault().Thumbnaile" title="@item.Title" alt="@item.Title" class="img-fluid img-thumbnail m-1" />
+                    <div class="mt-2">
+                        <strong>@item.Title</strong>
+                    </div>
+                    <div class="mt-2 text-muted" style="height:75px;overflow:hidden">
+                        @item.ShortDescription
+                    </div>
+                </a>
+                
+                <button class="btn bg-theme text-white btn-block mt-3 btn-sm" onclick="addToCart(@item.Id)">افزودن به سبد خرید</button>
+                <button class="btn wishlist-toggle-btn @(wishlistIds.Contains(item.Id) ? "active" : "")"
+                        data-product-id="@item.Id" title="افزودن به علاقه‌مندی‌ها">
+                    <i class="fa @(wishlistIds.Contains(item.Id) ? "fa-heart" : "fa-heart-o")"></i>
+                </button>
+            </div>
+        </div>
+    }
+</div>
+
+@if (ViewBag.PageCount != 1)
+{
+    <hr />
+    <div class="col-md-12">
+        <div class="w3-margin w3-padding bg-light w3-round-medium">
+            <ul class="pagination justify-content-center">
+                <li class="page-item @(ViewBag.PageIndex == 1 ? "disabled" : "")">
+                    <a class="page-link"
+                       asp-action="Product"
+                       asp-controller="Home"
+                       asp-route-Title="@ViewBag.SearchTitle"
+                       asp-route-CatId="@ViewBag.CatId"
+                       asp-route-PageSize="@ViewBag.PageSize"
+                       asp-route-PageIndex="@(ViewBag.PageIndex - 1)">&laquo; قبلی</a>
+                </li>
+
+                @for (int i = 1; i <= ViewBag.PageCount; i++)
+                {
+                    <li class="page-item @(ViewBag.PageIndex == i ? "active" : "")">
+                        <a class="page-link" asp-action="Product" asp-controller="Home"
+                           asp-route-Title="@ViewBag.SearchTitle"
+                           asp-route-CatId="@ViewBag.CatId"
+                           asp-route-PageSize="@ViewBag.PageSize"
+                           asp-route-PageIndex="@i">@i</a>
+                    </li>
+                }
+
+                <li class="page-item @(ViewBag.PageIndex == ViewBag.PageCount ? "disabled" : "")">
+                    <a class="page-link"
+                       asp-action="Product"
+                       asp-controller="Home"
+                       asp-route-Title="@ViewBag.SearchTitle"
+                       asp-route-CatId="@ViewBag.CatId"
+                       asp-route-PageSize="@ViewBag.PageSize"
+                       asp-route-PageIndex="@(ViewBag.PageIndex + 1)">بعدی &raquo;</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+}

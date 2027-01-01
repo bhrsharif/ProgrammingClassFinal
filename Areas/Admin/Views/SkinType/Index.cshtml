@@ -1,0 +1,46 @@
+﻿@model IEnumerable<PgrogrammingClass.Core.Domain.TblSkinType>
+
+@inject IpersianDateTime dt
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+<a class="btn btn-primary m-2" asp-controller="SkinType" asp-action="Create">درج مورد جدید <i class="fa fa-plus"></i></a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>آیکون</th>
+            <th>@Html.DisplayNameFor(model => model.Title)</th>
+            <th>@Html.DisplayNameFor(model => model.CreateDate)</th>
+            <th>@Html.DisplayNameFor(model => model.ModifyDate)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.IconClass))
+                    {
+                        <i class="@item.IconClass" style="font-size:24px;"></i>
+                    }
+                    else
+                    {
+                        <span class="text-muted">-</span>
+                    }
+                </td>
+                <td>@Html.DisplayFor(modelItem => item.Title)</td>
+                <td>@dt.GetPersinaDate(item.CreateDate)</td>
+                <td>@dt.GetPersinaDate(item.ModifyDate)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                    <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline"
+                          onsubmit="return confirm('آیا از حذف این مورد اطمینان دارید؟')">
+                        <button type="submit" class="btn btn-link p-0 text-danger align-baseline">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

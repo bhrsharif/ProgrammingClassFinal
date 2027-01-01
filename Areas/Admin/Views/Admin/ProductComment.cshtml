@@ -1,0 +1,25 @@
+﻿@model PgrogrammingClass.Sevices.Mapper.MapperModels.ProductCommentDto
+
+<div class="bg-soft rounded p-3 mt-3">
+    <h5 class="theme mb-3">ثبت نظر شما</h5>
+    <form asp-action="AddProductComment" asp-controller="Home" method="post">
+        <input type="hidden" name="ProductId" value="@ViewBag.ProductId" />
+
+        <div class="mb-2">
+            <label class="theme">امتیاز شما</label>
+            <div class="rating-stars" dir="ltr">
+                @for (int i = 5; i >= 1; i--)
+                {
+                    <input type="radio" name="Rating" id="star@(i)" value="@i" @(i == 5 ? "checked" : "") />
+                    <label for="star@(i)"><i class="fa fa-star"></i></label>
+                }
+            </div>
+        </div>
+
+        <input type="text" name="NameAndFamily" placeholder="نام و نام خانوادگی" class="form-control m-1" required />
+        <input type="tel" name="PhoneNumber" placeholder="شماره موبایل" class="form-control m-1" required />
+        <textarea name="Comment" class="form-control m-1" placeholder="نظر شما" rows="3" required></textarea>
+
+        <button type="submit" class="btn bg-theme text-white btn-block mt-2">ثبت نظر</button>
+    </form>
+</div>

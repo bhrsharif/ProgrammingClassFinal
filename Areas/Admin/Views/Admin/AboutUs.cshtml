@@ -1,0 +1,66 @@
+﻿@model PgrogrammingClass.Core.Domain.TblAboutUs
+@{
+    ViewData["Title"] = "AboutUs";
+ 
+}
+
+<h1>AboutUs</h1>
+
+<h4>TblAboutUs</h4>
+<hr />
+<div class="row">
+    <div class="col-md-12">
+        <form asp-controller="Admin" asp-action="AboutUs" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="AboutUs" class="control-label"></label>
+                <input asp-for="AboutUs" class="form-control" />
+                <span asp-validation-for="AboutUs" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="IndexSentens" class="control-label"></label>
+                <input asp-for="IndexSentens" class="form-control" />
+                <span asp-validation-for="IndexSentens" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ContactUs" class="control-label"></label>
+                <input asp-for="ContactUs" class="form-control" />
+                <span asp-validation-for="ContactUs" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AboutUsFooter" class="control-label"></label>
+                <input asp-for="AboutUsFooter" class="form-control" />
+                <span asp-validation-for="AboutUsFooter" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PhoneNumbers" class="control-label"></label>
+                <input asp-for="PhoneNumbers" class="form-control" />
+                <span asp-validation-for="PhoneNumbers" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Email" class="control-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Address" class="control-label"></label>
+                <input asp-for="Address" class="form-control" />
+                <span asp-validation-for="Address" class="text-danger"></span>
+            </div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+@section Scripts {
+    <script>
+        CKEDITOR.replace("AboutUs");
+        CKEDITOR.replace("ContactUs");
+        CKEDITOR.replace("AboutUsFooter");
+    </script>
+}

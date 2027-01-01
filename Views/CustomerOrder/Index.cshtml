@@ -1,0 +1,117 @@
+﻿@model IEnumerable<PgrogrammingClass.Core.Domain.TblShoppingcart>
+@inject IpersianDateTime dt
+@{
+    ViewData["Title"] = "سفارش‌های من";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h3 class="m-3">سفارش‌های من</h3>
+
+<form method="get" asp-action="Index" asp-controller="CustomerOrder">
+    <div class="container my-2">
+        <div class="row">
+            <div class="col-md-4">
+                <label class="lable w3-small green-theme">وضعیت ارسال</label>
+                <select class="form-control" name="Status">
+                    <option value="">همه</option>
+                    <option value="1" selected="@(ViewBag.Status == 1)">ارسال شده</option>
+                    <option value="2" selected="@(ViewBag.Status == 2)">در انتظار ارسال</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="lable w3-small green-theme">تعداد نمایش</label>
+                <select class="form-control" name="PageSize">
+                    <option value="10" selected="@(ViewBag.PageSize == 10)">10</option>
+                    <option value="20" selected="@(ViewBag.PageSize == 20)">20</option>
+                    <option value="50" selected="@(ViewBag.PageSize == 50)">50</option>
+                </select>
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+                <input type="submit" value="فیلتر" class="btn btn-sm btn-primary btn-block" />
+            </div>
+        </div>
+    </div>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>شماره فاکتور</th>
+            <th>تاریخ ثبت</th>
+            <th>مبلغ کل</th>
+            <th>وضعیت ارسال</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="5" class="text-center">سفارشی یافت نشد</td>
+            </tr>
+        }
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.CustomOrderNumber</td>
+                <td>@dt.GetPersinaDate(item.CreateDate)</td>
+                <td>@item.TotalPrice</td>
+                <td>
+                    @if (item.IsSentToUser)
+                    {
+                        <span class="text-success"><i class="fa fa-check"></i> ارسال شده</span>
+                    }
+                    else
+                    {
+                        <span class="text-danger"><i class="fa fa-close"></i> در انتظار ارسال</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-Id="@item.Id" class="btn btn-sm btn-info">
+                        <i class="fa fa-eye"></i> جزئیات
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<hr />
+<div class="col-md-12">
+    <div class="w3-margin w3-padding bg-light w3-round-medium">
+        <ul class="pagination">
+            @if (ViewBag.PageCount != 1)
+            {
+                <li class="page-item @(ViewBag.PageIndex == 1 ? "disabled" : "")">
+                    <a class="page-link"
+                       asp-route-PageSize="@ViewBag.PageSize"
+                       asp-route-Status="@ViewBag.Status"
+                       asp-action="Index"
+                       asp-controller="CustomerOrder"
+                       asp-route-PageIndex="@(ViewBag.PageIndex - 1)">&laquo; قبلی</a>
+                </li>
+
+                for (int i = 1; i <= ViewBag.PageCount; i++)
+                {
+                    <li class="page-item">
+                        <a class="page-link @(ViewBag.PageIndex == i ? "bg-primary text-white" : "")"
+                           asp-route-PageSize="@ViewBag.PageSize"
+                           asp-route-Status="@ViewBag.Status"
+                           asp-action="Index"
+                           asp-controller="CustomerOrder"
+                           asp-route-PageIndex="@i">@i</a>
+                    </li>
+                }
+
+                <li class="page-item @(ViewBag.PageIndex == ViewBag.PageCount ? "disabled" : "")">
+                    <a class="page-link"
+                       asp-route-PageSize="@ViewBag.PageSize"
+                       asp-route-Status="@ViewBag.Status"
+                       asp-action="Index"
+                       asp-controller="CustomerOrder"
+                       asp-route-PageIndex="@(ViewBag.PageIndex + 1)">بعدی &raquo;</a>
+                </li>
+            }
+        </ul>
+    </div>
+</div>

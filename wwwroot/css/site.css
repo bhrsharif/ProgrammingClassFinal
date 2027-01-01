@@ -1,0 +1,492 @@
+/*html {
+  font-size: 30px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}*/
+
+/*.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+*/
+a:link{
+    text-decoration:none !important;
+}
+a:visited {
+    text-decoration: none !important;
+}
+a:hover {
+    text-decoration: none !important;
+}
+a:active {
+    text-decoration: none !important;
+}
+body {
+  margin-bottom: 60px;
+}
+.fa-shopping-cart, .fa-sign-in, .fa-heart, .fa-user, .fa-list, .fa-home, .fa-phone, .fa-info, .fa-user-plus, .fa-sign-out {
+    margin-top: 30px;
+    font-size: 30px !important;
+    color: #8B3A4A;
+}
+
+/*.bg-theme {
+    background-color: #415780 !important;
+}
+.theme {
+    color: #415780 !important;
+}
+*/.shoppingcart-container {
+    border: solid darkgray 1px;
+    padding: 15px;
+    margin: 80px;
+    position: absolute;
+    margin-top: 6px;
+    right: -92px;
+    z-index: 1010;
+    border-radius: 5px;
+    box-shadow: 2px 1px 2px 1px #8e8b8b;
+    background-color: #ffffff;
+    visibility: hidden;
+    opacity: 0;
+    transition: ease-in-out.5s;
+}
+@media (max-width:992px){
+    .shoppingcart-container {
+        width:330px !important;
+    }
+
+}
+@media( max-width:768px){
+    .shoppingcart-container {
+        width: fit-content !important;
+    }
+}
+.shoppingcart-icon{
+    position:relative;
+}
+.shoppingcart-icon:hover + .shoppingcart-container{
+    opacity:1;
+    visibility:visible;
+    }
+.shoppingcart-container:hover {
+    opacity: 1;
+    visibility: visible;
+}
+.shoppingcart-item-container {
+    border: solid lightgray 1px;
+    border-radius: 5px;
+    padding: 3px;
+    margin: 3px;
+}
+.shoppingcart-item-image {
+    width: 150px !important;
+  
+}
+
+.shoppingcart-item-text {
+    color: #415780;
+    
+}
+.shoppingcart-arrows {
+    position: absolute;
+    border:darkgray 1px;
+    right: 19px;
+    top: -6px;
+    width: 14px;
+    height: 15px;
+    z-index: 1009;
+    transform: rotate(45deg);
+    box-shadow: -2px -2px 2px -1px #8e8b8b;
+    background-color: white;
+}
+.theme-line {
+    width: 100%;
+    height: 1px;
+    border: 1px solid #8B3A4A;
+    margin: 15px 0px;
+}
+.fontsize-20 {
+    font-size:20px !important;
+    margin-top: 3px !important;
+}
+.fontsize-30 {
+    font-size: 30px !important;
+}
+.text-align-justify{
+    text-align: justify;
+}
+.fa-arrow-up{
+    margin:13px;
+}
+.go-to-top{
+    position:fixed;
+    bottom:30px;
+    right:15px;
+    width:55px;
+    height:60px;
+    z-index:1100;
+    opacity:.7;
+}
+/* Sidebar - slides in/out with a smooth transform, doesn't jump */
+#mySidebar {
+    background-color:ghostwhite ;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    /* Scales smoothly with viewport width instead of jumping at one breakpoint */
+    width: clamp(220px, 65vw, 280px);
+    overflow-y: auto;
+    z-index: 1050;
+    box-shadow: 3px 0px 12px 2px rgba(0,0,0,.25);
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+}
+
+    #mySidebar.open {
+        transform: translateX(0);
+    }
+
+/* Dark backdrop behind the open sidebar - click it to close */
+#sidebarBackdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+    z-index: 1040;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+    #sidebarBackdrop.show {
+        display: block;
+        opacity: 1;
+    }
+
+.fontsize-30 {
+    font-size: 1.4rem;
+}
+
+/* Prevent horizontal scroll on small screens */
+body {
+    overflow-x: hidden;
+}
+
+.top-bar-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+/* Custom sidebar text color (winter/icy theme) */
+.sidebar-text {
+    color: #22344E;
+}
+
+    .sidebar-text:hover {
+        color: #5B7BA6;
+    }
+/* Show a hand/pointer cursor when hovering sidebar links */
+#mySidebar a,
+#mySidebar .w3-hover-light-grey{
+    cursor: pointer;
+}
+/* Rotating CSS snowflake - branch pattern repeats along the full length of each spike */
+.snowflake {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    width: 50px;
+    height: 50px;
+    z-index: 10000;
+    animation: snowflake-spin 6s linear infinite;
+}
+
+    .snowflake .spike {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 2px;
+        height: 50%;
+        background-color: cornflowerblue;
+        transform-origin: bottom center;
+    }
+
+        .snowflake .spike:nth-child(1) {
+            transform: translateX(-50%) rotate(0deg);
+        }
+
+        .snowflake .spike:nth-child(2) {
+            transform: translateX(-50%) rotate(60deg);
+        }
+
+        .snowflake .spike:nth-child(3) {
+            transform: translateX(-50%) rotate(120deg);
+        }
+
+        .snowflake .spike:nth-child(4) {
+            transform: translateX(-50%) rotate(180deg);
+        }
+
+        .snowflake .spike:nth-child(5) {
+            transform: translateX(-50%) rotate(240deg);
+        }
+
+        .snowflake .spike:nth-child(6) {
+            transform: translateX(-50%) rotate(300deg);
+        }
+
+        /* Each "branch" is one V-shaped pair of little side lines.
+   Several branches are placed at different heights along the spike
+   so the pattern repeats from base to tip. */
+        .snowflake .spike .branch {
+            position: absolute;
+            left: 0;
+            width: 100%;
+        }
+
+            .snowflake .spike .branch::before,
+            .snowflake .spike .branch::after {
+                content: "";
+                position: absolute;
+                width: 7px;
+                height: 2px;
+                background-color:cornflowerblue;
+                top: 0;
+            }
+
+            .snowflake .spike .branch::before {
+                left: 0;
+                transform-origin: left center;
+                transform: rotate(35deg);
+            }
+
+            .snowflake .spike .branch::after {
+                left: -7px;
+                transform-origin: right center;
+                transform: rotate(-35deg);
+            }
+
+            /* Position each branch at a different point along the spike (base to tip) */
+            .snowflake .spike .branch:nth-child(1) {
+                top: 15%;
+            }
+
+            .snowflake .spike .branch:nth-child(2) {
+                top: 35%;
+            }
+
+            .snowflake .spike .branch:nth-child(3) {
+                top: 55%;
+            }
+
+            .snowflake .spike .branch:nth-child(4) {
+                top: 75%;
+            }
+
+@keyframes snowflake-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+/* Small snowflakes that fall down the screen when the main snowflake is clicked */
+.falling-snow {
+    position: fixed;
+    top: -20px;
+    color: cornflowerblue;
+    pointer-events: none;
+    z-index: 1200;
+    animation: fall linear forwards;
+    user-select: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.3;
+    }
+}
+ #tempsuccess,#tempeerror{
+     position:fixed;
+     top:0;
+     left:0;
+     right:0;
+     z-index:9999;
+ }
+.product-image-delete-button-container {
+    width: fit-content;
+    display: inline-block;
+    position: relative;
+}
+
+.product-image-delete-button {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+}
+.Short-Description {
+    height: 75px;
+    overflow: hidden;
+}
+.password-wrapper {
+    position: relative;
+    display:block;
+}
+
+    .password-wrapper input {
+        padding-left: 40px;
+        width:100%;
+    }
+
+.toggle-eye {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform:translateY(-50%);
+    cursor: pointer;
+    color: #6c757d;
+    user-select: none;
+    line-height:0;
+}
+
+    .toggle-eye:hover {
+        color: #333;
+    }
+
+    .toggle-eye svg {
+        display: block;
+    }
+/* پس‌زمینه اصلی سایت */
+.bg-base {
+    background-color: #FFF9F7;
+}
+
+/* پس‌زمینه ثانویه / بلوک‌ها (کارت، بنر ملایم) */
+.bg-soft {
+    background-color: #F8E8E8;
+}
+
+/* رنگ تاکیدی برند (دکمه، قیمت، لینک، آیکون) */
+.theme {
+    color: #8B3A4A;
+}
+
+.bg-theme {
+    background-color: #8B3A4A;
+}
+.review-card {
+    position: relative;
+}
+
+.review-product-btn {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity .2s ease, transform .2s ease;
+}
+
+    .review-card:hover .review-product-btn,
+    .review-product-btn:focus {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+/* روی دستگاه‌هایی که hover ندارن (موبایل/تبلت) همیشه نمایش بده */
+@@media (hover: none) {
+    .review-product-btn {
+        opacity: 1;
+        transform: none;
+    }
+}
+/*btn*/
+.add-to-cart-btn,
+.add-to-cart-btn:focus,
+.add-to-cart-btn:focus-visible,
+.add-to-cart-btn:active,
+.add-to-cart-btn:active:focus,
+.add-to-cart-btn.active,
+.btn-check:checked + .add-to-cart-btn {
+    background-color: #8B3A4A !important;
+    border-color: #8B3A4A !important;
+    color: #fff !important;
+    box-shadow: 0 0 0 0.2rem rgba(139, 58, 74, 0.35) !important;
+}
+
+    .add-to-cart-btn:hover {
+        background-color: #6f2e3b !important;
+        border-color: #6f2e3b !important;
+        color: #fff !important;
+    }
+.product-title {
+    color: #A0525F;
+}
+
+section#newProduct a,
+section#soldoutProduct a {
+    text-decoration: none;
+}
+
+    section#newProduct a:hover .product-title,
+    section#soldoutProduct a:hover .product-title {
+        color: #7d3f4a;
+    }
+.lily-wrap {
+    text-align: left;
+    margin: 0;
+    display: inline-block;
+}
+
+#lily {
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+    #lily .leaves path {
+        fill: #A2C579;
+        transform-box: view-box;
+    }
+
+    #lily .leaves {
+        opacity: 0;
+        transition: opacity .6s .2s;
+    }
+
+    #lily .petal {
+        transform-origin: 120px 120px;
+        transform: rotate(var(--a)) scale(.55);
+        transition: transform .9s cubic-bezier(.3, 1.3, .5, 1);
+    }
+
+        #lily .petal path {
+            fill: url(#petalG);
+            stroke: #7d3f4a;
+            stroke-width: 1;
+        }
+
+    #lily .stamens {
+        opacity: 0;
+        transition: opacity .6s .3s;
+    }
+
+    #lily.open .petal {
+        transform: rotate(var(--a)) scale(1);
+    }
+
+    #lily.open .stamens,
+    #lily.open .leaves {
+        opacity: 1;
+    }

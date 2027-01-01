@@ -1,0 +1,76 @@
+﻿@model PgrogrammingClass.Core.Domain.TblProductComment
+
+@{
+    ViewData["Title"] = "جزئیات نظر";
+}
+
+<h2>جزئیات نظر</h2>
+
+<div class="card" style="max-width:600px;">
+    <div class="card-body">
+
+        <dl class="row">
+            <dt class="col-sm-3">محصول</dt>
+            <dd class="col-sm-9">@(Model.Tblproduct?.Title ?? "-")</dd>
+
+            <dt class="col-sm-3">نام و نام خانوادگی</dt>
+            <dd class="col-sm-9">@Model.NameAndFamily</dd>
+
+            <dt class="col-sm-3">شماره موبایل</dt>
+            <dd class="col-sm-9">@Model.PhoneNumber</dd>
+
+            <dt class="col-sm-3">ایمیل</dt>
+            <dd class="col-sm-9">@(string.IsNullOrEmpty(Model.Email) ? "-" : Model.Email)</dd>
+
+            <dt class="col-sm-3">امتیاز</dt>
+            <dd class="col-sm-9">@Model.Rating / 5</dd>
+
+            <dt class="col-sm-3">متن نظر</dt>
+            <dd class="col-sm-9">@Model.Comment</dd>
+
+            <dt class="col-sm-3">آی‌پی ثبت‌کننده</dt>
+            <dd class="col-sm-9">@Model.UserIp</dd>
+
+            <dt class="col-sm-3">تاریخ ثبت</dt>
+            <dd class="col-sm-9">@Model.CreateDate.ToString("yyyy/MM/dd HH:mm")</dd>
+
+            <dt class="col-sm-3">وضعیت</dt>
+            <dd class="col-sm-9">
+                @if (Model.IsApproved)
+                {
+                    <span class="badge bg-success">تایید شده</span>
+                }
+                else
+                {
+                    <span class="badge bg-warning text-dark">در انتظار تایید</span>
+                }
+            </dd>
+        </dl>
+
+        <div class="d-flex gap-2">
+            @if (!Model.IsApproved)
+            {
+                <form asp-action="Approve" asp-route-id="@Model.Id" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-success">تایید نظر</button>
+                </form>
+            }
+            else
+            {
+                <form asp-action="Reject" asp-route-id="@Model.Id" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-warning">لغو تایید</button>
+                </form>
+            }
+
+            <form asp-action="Delete" asp-route-id="@Model.Id" method="post"
+                  onsubmit="return confirm('از حذف این نظر مطمئن هستید؟');">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-danger">حذف نظر</button>
+            </form>
+
+            <a asp-action="Index" class="btn btn-secondary">بازگشت به لیست</a>
+        </div>
+
+    </div>
+</div>

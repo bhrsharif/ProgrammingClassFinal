@@ -1,0 +1,128 @@
+﻿@model PgrogrammingClass.Core.Domain.Tblproduct
+@{
+    ViewData["Title"] = Model.MetaTitle;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.KeyWord = Model.KeyWord;
+    ViewBag.Description = Model.MetaDescription;
+    ViewBag.CanonicalUrl = $"{Context.Request.Scheme}://{Context.Request.Host}/Product/{Model.Id}/{Uri.EscapeDataString(Model.Title)}";
+    ViewBag.OgImage = Model.ProductImages?.FirstOrDefault()?.Picture;
+    var wishlistIds = ViewBag.WishlistIds as HashSet<int> ?? new HashSet<int>();
+    bool isInWishlist = wishlistIds.Contains(Model.Id);
+}
+@inject IpersianDateTime dt
+
+<h3 class="m-2">@Model.Title</h3>
+
+<div>
+    <hr />
+    <span>
+        @Html.DisplayNameFor(model => model.CreateDate) :
+    </span>
+    <span class="w3-small text-secondary">
+        @dt.GetPersinaDate(Model.CreateDate)
+    </span>
+    <div class="row">
+        <div class="col-md-5">
+            <div class="my-2">
+                <h3>
+                    @Html.DisplayFor(model => model.Title)
+                </h3>
+            </div>
+            <div class="text-secondary">
+                قیمت : <span class="text-warning" style="text-decoration:line-through">
+                    @Html.DisplayFor(model => model.OldPrice)
+                </span>
+                <span class="text-success">
+                    @Html.DisplayFor(model => model.Price)
+                </span>
+                تومان
+                <div class="my-2">
+                    وزن : @Html.DisplayFor(model => model.Weight) گرم
+                </div>
+            </div>
+            <div class="w3-hover-text-gray mb-4">
+                @Html.DisplayFor(model => model.ShortDescription)
+            </div>
+ 
+            <button class="btn bg-theme text-white btn-block mt-3 btn-sm" style="position:absolute;bottom:15px" onclick="addToCart(@Model.Id)">افزودن به سبد خرید</button>
+            <button class="btn wishlist-toggle-btn @(isInWishlist ? "active" : "")"
+                    data-product-id="@Model.Id" title="افزودن به علاقه‌مندی‌ها">
+                <i class="fa @(isInWishlist ? "fa-heart" : "fa-heart-o")"></i>
+            </button>
+        </div>
+        <div class="col-md-7">
+            <div class="direction-ltr">
+                <section class="lazy slider">
+                    @foreach (var item in Model.ProductImages)
+                    {
+                        <div>
+                            <img src="@item.Picture" title="@item.Title" alt="@item.Title" />
+                        </div>
+                    }
+                </section>
+            </div>
+        </div>
+        <div class="col-md-12">
+            <hr />
+            @Html.Raw(Model.FullDescription)
+        </div>
+    </div>
+    <div class="col-md-12">
+        <hr />
+        @Html.Raw(Model.FullDescription)
+    </div>
+
+    <!-- فرم ثبت نظر -->
+    <div class="col-md-12">
+        <hr />
+        <div class="bg-soft rounded p-3 mt-3">
+            <h5 class="theme mb-3">ثبت نظر شما</h5>
+            <form asp-action="AddProductComment" asp-controller="Home" method="post">
+                <input type="hidden" name="ProductId" value="@Model.Id" />
+
+                <div class="mb-2">
+                    <label class="theme">امتیاز شما</label>
+                    <div class="rating-stars" dir="ltr">
+                        @for (int i = 5; i >= 1; i--)
+                        {
+                            <input type="radio" name="Rating" id="star@(i)" value="@i" @(i == 5 ? "checked" : "") />
+                            <label for="star@(i)"><i class="fa fa-star"></i></label>
+                        }
+                    </div>
+                </div>
+
+                <input type="text" name="NameAndFamily" placeholder="نام و نام خانوادگی" class="form-control m-1" required />
+                <input type="tel" name="PhoneNumber" placeholder="شماره موبایل" class="form-control m-1" required />
+                <textarea name="Comment" class="form-control m-1" placeholder="نظر شما" rows="3" required></textarea>
+
+                <button type="submit" class="btn bg-theme text-white btn-block mt-2">ثبت نظر</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نمایش نظرات ثبت‌شده این محصول -->
+    <div class="col-md-12">
+        <hr />
+        <h5 class="theme mb-3">نظرات مشتریان</h5>
+        @if (Model.TblProductComments != null && Model.TblProductComments.Any(a => a.IsApproved))
+        {
+            @foreach (var item in Model.TblProductComments.Where(a => a.IsApproved))
+            {
+                <div class="bg-soft rounded p-3 mb-2">
+                    <div class="mb-1">
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            <i class="fa @(i <= item.Rating ? "fa-star" : "fa-star-o") theme"></i>
+                        }
+                    </div>
+                    <p class="mb-1" style="font-size:13px;">@item.Comment</p>
+                    <small class="theme">— @item.NameAndFamily</small>
+                </div>
+            }
+        }
+        else
+        {
+            <p class="text-muted">هنوز نظری برای این محصول ثبت نشده است.</p>
+        }
+    </div>
+</div>

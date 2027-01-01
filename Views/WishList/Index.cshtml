@@ -1,0 +1,56 @@
+﻿@model IEnumerable<TblWishlist>
+@{
+    ViewData["Title"] = "علاقه‌مندی‌های من";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h3 class="m-2">علاقه‌مندی‌های من</h3>
+<div class="row">
+    @if (!Model.Any())
+    {
+        <div class="col-md-12 text-center py-5">
+            <p>به علت بد سلیقگی شما این صفحه خالی است</p>
+        </div>
+    }
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4" id="wishlist-item-@item.ProductId">
+            <div class="bg-light p-2 m-2 rounded theme shadow">
+                <a asp-action="ProductDetails" asp-controller="Home" asp-route-id="@item.Product.Id" asp-route-title="@item.Product.Title">
+                    <img src="@item.Product.ProductImages?.FirstOrDefault()?.Thumbnaile" title="@item.Product.Title" alt="@item.Product.Title" class="img-fluid img-thumbnail m-1" />
+                    <div class="mt-2">
+                        <strong>@item.Product.Title</strong>
+                    </div>
+                </a>
+                <button class="btn btn-danger btn-block mt-3 btn-sm wishlist-remove-btn" data-product-id="@item.Product.Id">
+                    حذف از علاقه‌مندی‌ها
+                </button>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        $(document).on('click', '.wishlist-remove-btn', function () {
+            var btn = $(this);
+            var productId = btn.data('product-id');
+
+            $.ajax({
+                url: '/WishList/Toggle',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(productId),
+                success: function (result) {
+                    if (result.success) {
+                        $('#wishlist-item-' + productId).fadeOut(300, function () {
+                            $(this).remove();
+                        });
+                    }
+                },
+                error: function () {
+                    alert('خطایی رخ داد، لطفاً دوباره تلاش کنید.');
+                }
+            });
+        });
+    </script>
+}

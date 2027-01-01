@@ -1,0 +1,448 @@
+﻿@using PgrogrammingClass.Sevices.EntitesServices
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - whatever</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link href="~/slickslider/slick/slick.css" rel="stylesheet" />
+    <link href="~/slickslider/slick/slick-theme.css" rel="stylesheet" />
+    <meta name="csrf-token" content="@Html.Raw(Xsrf.GetAndStoreTokens(Context).RequestToken)">
+    <meta name="keywords" content="@ViewBag.KeyWord" />
+    <meta name="description" content="@ViewBag.Description" />
+    
+    <meta property="og:title" content="@(ViewBag.OgTitle ?? ViewData["Title"])" />
+    <meta property="og:description" content="@ViewBag.Description" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="@ViewBag.OgImage" />
+    <meta property="og:url" content="@ViewBag.CanonicalUrl" />
+
+    @if (ViewBag.CanonicalUrl != null)
+    {
+        <link rel="canonical" href="@ViewBag.CanonicalUrl" />
+    }
+</head>
+<body id="body">
+    @inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Xsrf
+    @inject IGetData getData
+   
+    <header>
+        <br />
+        <div class="container mt-3">
+            <div class=" row align-items-center">
+                <div class="mt-3 col-md-4">
+                    <div class="lily-wrap">
+                        <svg id="lily" viewBox="0 0 240 240" width="220" role="button" aria-label="غنچه لیلیوم">
+                            <defs>
+                                <radialGradient id="petalG" cx="50%" cy="100%" r="100%">
+                                    <stop offset="0" stop-color="#7d3f4a" />
+                                    <stop offset="1" stop-color="#A0525F" />
+                                </radialGradient>
+                            </defs>
+
+                            <!-- برگ‌های سبز زیر گل -->
+                            <g class="leaves">
+                                <path d="M120 120 C95 60 100 25 120 8 C140 25 145 60 120 120Z" transform="rotate(30 120 120)" />
+                                <path d="M120 120 C95 60 100 25 120 8 C140 25 145 60 120 120Z" transform="rotate(90 120 120)" />
+                                <path d="M120 120 C95 60 100 25 120 8 C140 25 145 60 120 120Z" transform="rotate(150 120 120)" />
+                                <path d="M120 120 C95 60 100 25 120 8 C140 25 145 60 120 120Z" transform="rotate(210 120 120)" />
+                                <path d="M120 120 C95 60 100 25 120 8 C140 25 145 60 120 120Z" transform="rotate(270 120 120)" />
+                                <path d="M120 120 C95 60 100 25 120 8 C140 25 145 60 120 120Z" transform="rotate(330 120 120)" />
+                            </g>
+
+                            <!-- گلبرگ‌ها -->
+                            <g class="petals">
+                                <g class="petal" style="--a:0deg"><path d="M120 120 C92 85 95 40 120 20 C145 40 148 85 120 120Z" /></g>
+                                <g class="petal" style="--a:60deg"><path d="M120 120 C92 85 95 40 120 20 C145 40 148 85 120 120Z" /></g>
+                                <g class="petal" style="--a:120deg"><path d="M120 120 C92 85 95 40 120 20 C145 40 148 85 120 120Z" /></g>
+                                <g class="petal" style="--a:180deg"><path d="M120 120 C92 85 95 40 120 20 C145 40 148 85 120 120Z" /></g>
+                                <g class="petal" style="--a:240deg"><path d="M120 120 C92 85 95 40 120 20 C145 40 148 85 120 120Z" /></g>
+                                <g class="petal" style="--a:300deg"><path d="M120 120 C92 85 95 40 120 20 C145 40 148 85 120 120Z" /></g>
+                            </g>
+
+                            <!-- پرچم‌ها -->
+                            <g class="stamens">
+                                <g stroke="#7d3f4a" stroke-width="1.5">
+                                    <line x1="120" y1="120" x2="120" y2="80" />
+                                    <line x1="120" y1="120" x2="154" y2="100" />
+                                    <line x1="120" y1="120" x2="154" y2="140" />
+                                    <line x1="120" y1="120" x2="120" y2="160" />
+                                    <line x1="120" y1="120" x2="86" y2="140" />
+                                    <line x1="120" y1="120" x2="86" y2="100" />
+                                </g>
+                                <g fill="#e0a85c">
+                                    <circle cx="120" cy="80" r="4" /><circle cx="154" cy="100" r="4" />
+                                    <circle cx="154" cy="140" r="4" /><circle cx="120" cy="160" r="4" />
+                                    <circle cx="86" cy="140" r="4" /><circle cx="86" cy="100" r="4" />
+                                </g>
+                                <circle cx="120" cy="120" r="5" fill="#A2C579" />
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <form method="get" asp-action="Product" asp-controller="Home">
+                        <div class="input-group ">
+                            <div class="input-group-prepend">
+                                <button type="submit" class="btn btn-primary bg-theme"><i class="fa fa-search"></i></button>
+                            </div>
+                            <input type="text" name="Title" class="form-control" placeholder="جستجو">
+                        </div>
+                    </form>                
+                </div>
+                <div class="col-md-4">
+                    <div class="text-right position-relative">
+                        <a class="mx-1" asp-action="LogIn" asp-controller="Account"><i class="fa fa-sign-in"></i></a>
+                        <a class="mx-1" asp-action="Register" asp-controller="Account"><i class="fa fa-user-plus"></i></a>
+                        <a class="mx-1" asp-action="Index" asp-controller="WishList"><i class="fa fa-heart"></i></a>
+                        <a class="mx-1" asp-action="Index" asp-controller="Account"><i class="fa fa-user"></i></a>
+                        <a class="mx-1 shoppingcart-icon" asp-controller="Order" asp-action="Index"><i class="fa fa-shopping-cart"></i></a>
+                        <div class="shoppingcart-container text-right" id="shoppingCartContainer">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <hr />
+            <nav class="navbar navbar-expand-md bg-light navbar-light">
+                <!-- Brand -->
+                <a class="navbar-brand theme" href="#">WebSite Name</a>
+
+                <!-- Toggler/collapsibe Button -->
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#collapsibleNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Navbar links -->
+                <div class="collapse navbar-collapse" id="collapsibleNavbar">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Home/Index">Main page</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-action="Product" asp-controller="Home">Product</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Home/AboutUs">About Us</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Home/ContactUs">Contact With Us</a>
+                        </li>
+
+                    </ul>
+                </div>
+
+            </nav>
+        </div>
+    </header>
+    <br />
+
+
+
+    <div class="container bg-light">
+        <main role="main" class="pb-3 mt-4">
+            <partial name="_ErrorPartial" />
+            @RenderBody()
+
+        </main>
+    </div>
+
+    <div class="container-fluid bg-light">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="text-center mt-3 ">
+                    <strong class="theme">
+                        1 products
+                    </strong>
+                </div>
+                <div class="theme-line"></div>
+                <a class="d-block mt-1 theme" href="/Home/Index"><i class="fa fa-home fontsize-20"></i> Main page</a>
+                <a class="d-block mt-1 theme" href="#"><i class="fa fa-list fontsize-20"></i> Product</a>
+                <a class="d-block mt-1 theme" href="/Home/AboutUs"><i class="fa fa-info fontsize-20"></i> About Us</a>
+                <a class="d-block mt-1 theme" href="#"><i class="fa fa-phone fontsize-20"></i> Contact With Us</a>
+                <a class="d-block mt-1 theme" href="#"><i class="fa fa-sign-in fontsize-20"></i> Sign-in</a>
+                <a class="d-block mt-1 theme" href="#"><i class="fa fa-user fontsize-20"></i> Enter </a>
+                <div class="text-center mt-3">
+                    <strong class="theme ">
+                        Social media
+                    </strong>
+                </div>
+                <div class="theme-line"></div>
+                <a class="theme m-2" href="https://instagram.com/Mehrsha261" target="_blank"><i class="fa fa-instagram fontsize-30"></i></a>
+                <a class="theme m-2" href="https://telegram.me/Mehrsha261" target="_blank"><i class="fa fa-telegram fontsize-30"></i></a>
+                <a class="theme m-2" href="https://twitter.com/Mehrsha261" target="_blank"><i class="fa fa-twitter fontsize-30"></i></a>
+                <a class="theme m-2" href="https://youtube.com/Mehrsha261" target="_blank"><i class="fa fa-youtube fontsize-30"></i></a>
+                <a class="theme m-2" href="https://instagram.com/Mehrsha261" target="_blank"><i class="fa fa-linkedin fontsize-30"></i></a>
+
+            </div>
+            <div class="col-md-4">
+                <div class="text-center mt-3 ">
+                    <strong class="theme">
+                        2 products
+                    </strong>
+                </div>
+                <div class="theme-line"></div>
+                <div class="theme">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center mt-3">
+                    <strong class="theme">
+                        3 products
+                    </strong>
+                </div>
+                <div class="theme-line"></div>
+                <div class="theme">
+                    <span>phone number:</span>
+                    <span><a href="tel:12345678901">12345678901</a> </span>
+                </div>
+                <div class="mt-2 theme">
+                    <span>email:</span>
+                    <span><a href="mailto:bhr.sharif826@gmail.com"> bhr.sharif826@gmail.com</a></span>
+                </div>
+                <div class="mt-2 theme">
+                    <span>adresss:</span>
+                    <span><a href="https://www.google.com/maps/@@31.1624197,52.6479947,18.9z?entry=ttu&g_ep=EgoyMDI1MDgxOS4wIKXMDSoASAFQAw%3D%3D" target="_blank"> ftfgygugudghfuh</a></span>
+                </div>
+                <div class="bg-white mt-2 p-2 border-1 rounded">
+                    <div class="text-center mt-3">
+                        <strong class="theme ">
+                            your message
+                        </strong>
+                    </div>
+                    <div class="theme-line"></div>
+                    <form asp-action="ContactUsForm" asp-controller="Home" method="post">
+                        <input type="text" name="NameAndFamily" placeholder="First & Last name" class="form-control m-1" required />
+                        <input type="tel" name="PhoneNumber" placeholder="PhoneNumber" class="form-control m-1" required />
+                        <input type="email" name="Email" placeholder="Email" class="form-control m-1" required />
+                        <textarea name="Comment" class="form-control mt-2" placeholder="Your thoughts" required rows="4"></textarea>
+                        <div class="m-2">
+                            <dnt-captcha asp-captcha-generator-max="99999"
+                                         asp-captcha-generator-min="11111"
+                                         asp-captcha-generator-language="English"
+                                         asp-captcha-generator-display-mode="ShowDigits"
+                                         asp-use-relative-urls="true"
+                                         asp-placeholder=" کد امنیتی"
+                                         asp-font-size="20"
+                                         asp-fore-color="#000"
+                                         asp-back-color="#ff6a00"
+                                         asp-text-box-class="form-control text-box"
+                                         asp-validation-error-message="لطفا کد امنیتی را وارد نمایید"
+                                         asp-validation-message-class="text-danger"
+                                         asp-refresh-button-class="fa fa-rotate-left btn-sm" />
+                        </div>
+                        <input type="submit" class="btn btn-block btn-sm bg-theme text-white mt-2" value="Send" />
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+    <br />
+
+    <div class="container-fluid ">
+        <div class="row">
+            <div class="col-md-12">
+                <footer class="border-top">
+                    &copy; 2024 - whatever - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                </footer>
+            </div>
+        </div>
+    </div>
+    <div class="bg-theme text-white go-to-top">
+        <a href="#"><i class="fa fa-arrow-up text-white fontsize-30"></i></a>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/slickslider/slick/slick.min.js"></script>
+
+
+
+    <!-- Popper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+
+    <!-- Latest compiled JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/slider/js/jssor.slider.min.js"></script>
+
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+
+    <script src="~/jquery-ajax-unobtrusive/jquery.unobtrusive-ajax.js"></script>
+    <script src="~/jquery-ajax-unobtrusive/jquery.unobtrusive-ajax.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script type="text/javascript">
+    </script>
+    <script type="text/javascript">
+        jssor_1_slider_init();
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+    <script>
+         $(document).ready(function () {
+            UploaddataToShoppingCart();
+        });
+                $(".lazy").slick({
+                    infinite: true,
+                    dots: false,
+                    speed: 900,
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                    autoplay: true,
+                    autoplaySpeed: 2000,
+                });
+
+                $("#newProduct").slick({
+                    infinite: true,
+                    dots: false,
+                    speed: 900,
+                    slidesToShow: 4,
+                    slidesToScroll: 1,
+                    autoplay: true,
+                    autoplaySpeed: 2000,
+                    responsive: [
+                        {
+                            breakpoint: 1250,
+                            settings: {
+                                infinite: true,
+                                dots: false,
+                                slidesToShow: 3,
+                                slidesToScroll: 1,
+                            }
+                        },
+                        {
+                            breakpoint: 1024,
+                            settings: {
+                                infinite: true,
+                                dots: false,
+                                slidesToShow: 2,
+                                slidesToScroll: 1,
+                            }
+                        },
+                        {
+                            breakpoint: 768,
+                            settings: {
+                                infinite: true,
+                                dots: false,
+                                slidesToShow: 1,
+                                slidesToScroll: 1,
+                            }
+                        }
+                    ]
+                });
+                $("#soldoutProduct").slick({
+                    infinite: true,
+                    dots: false,
+                    speed: 900,
+                    slidesToShow: 4,
+                    slidesToScroll: 1,
+                    autoplay: true,
+                    autoplaySpeed: 2000,
+                    responsive: [
+                        {
+                            breakpoint: 1250,
+                            settings: {
+                                infinite: true,
+                                dots: false,
+                                slidesToShow: 3,
+                                slidesToScroll: 1,
+                            }
+                        },
+                        {
+                            breakpoint: 1024,
+                            settings: {
+                                infinite: true,
+                                dots: false,
+                                slidesToShow: 2,
+                                slidesToScroll: 1,
+                            }
+                        },
+                        {
+                            breakpoint: 768,
+                            settings: {
+                                infinite: true,
+                                dots: false,
+                                slidesToShow: 1,
+                                slidesToScroll: 1,
+                            }
+                        }
+                    ]
+                });
+               
+                   function addToCart(id) {
+            $.ajax({
+                url: '/Order/AddToCart',
+                type: 'post',
+                datatype: 'application/json',
+                contentType: 'application/json',
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                data: JSON.stringify(id),
+                success: function (result) {
+                    UploaddataToShoppingCart();
+                    alert(result);
+                }
+            });
+        }
+                       function UploaddataToShoppingCart() {
+            $.ajax({
+                url: '/Order/GetShoppingcartData',
+                type: 'post',
+                datatype: 'application/json',
+                contentType: 'application/json',
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function (result) {
+                    $("#shoppingCartContainer").html(result);
+                }
+            })
+        
+                        }$(document).on('click', '.wishlist-toggle-btn', function () {
+            var btn = $(this);
+            var productId = btn.data('product-id');
+
+            $.ajax({
+                url: '/WishList/Toggle',
+                type: 'POST',
+                contentType: 'application/json',
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                data: JSON.stringify(productId),
+                success: function (result) {
+                    if (result.success) {
+                        var icon = btn.find('i');
+                        if (result.inWishlist) {
+                            btn.addClass('active');
+                            icon.removeClass('fa-heart-o').addClass('fa-heart');
+                        } else {
+                            btn.removeClass('active');
+                            icon.removeClass('fa-heart').addClass('fa-heart-o');
+                        }
+                    } else if (result.redirectToLogin) {
+                        window.location.href = '/Account/LogIn';
+                    } else if (result.error) {
+                        alert(result.error);
+                    }
+                },
+                error: function () {
+                    alert('خطایی رخ داد، لطفاً دوباره تلاش کنید.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

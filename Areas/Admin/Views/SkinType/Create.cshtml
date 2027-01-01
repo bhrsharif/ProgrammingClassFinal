@@ -1,0 +1,49 @@
+﻿@model PgrogrammingClass.Core.Domain.TblSkinType
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h1>درج مورد جدید</h1>
+<h4>نوع پوست</h4>
+<hr />
+<div class="row">
+    <div class="col-md-12">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="Title" class="control-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="IconClass" class="control-label"></label>
+                <input asp-for="IconClass" class="form-control" placeholder="fa fa-tint" />
+                <small class="text-muted">کلاس Font Awesome 4.7، مثلاً fa fa-tint</small>
+                <span asp-validation-for="IconClass" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label class="control-label">محصولات مرتبط</label>
+                <div style="max-height:300px; overflow-y:auto; border:1px solid #ddd; padding:10px;">
+                    @foreach (var product in (IEnumerable<PgrogrammingClass.Core.Domain.Tblproduct>)ViewBag.Products)
+                    {
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" name="selectedProductIds"
+                                   value="@product.Id" id="prod_@product.Id" />
+                            <label class="form-check-label" for="prod_@product.Id">@product.Title</label>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="ثبت اطلاعات" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+<hr />
+<div>
+    <a asp-action="Index" class="btn btn-success">بازگشت</a>
+</div>
